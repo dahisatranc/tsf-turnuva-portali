@@ -23,14 +23,21 @@ MONTHS_TR = {
     "ekim": 10, "kasım": 11, "kasim": 11, "aralık": 12, "aralik": 12
 }
 
-KEYWORDS = [
+INCLUDE_KEYWORDS = [
     "turnuva", "şampiyona", "sampiyona", "kupası", "kupasi",
-    "ukd", "elo", "satranç", "satranc", "lig", "açık", "acik", "etap"
+    "ukd", "elo", "satranç", "satranc", "lig", "açık", "acik", "etap", "birinciliği", "birinciligi"
+]
+
+EXCLUDE_KEYWORDS = [
+    "sorgulama", "itiraz", "bildirimi", "bildirim", "yönerge", "yonerge",
+    "talimat", "iletişim", "iletisim", "hakkımızda", "hakkimizda",
+    "arşiv", "arsiv", "hakem", "antrenör", "antrenor", "kurul",
+    "temsilci", "lisans", "vize", "form", "takvim", "mevzuat", "linkler"
 ]
 
 
 def parse_date_from_text(text):
-    """Etkinlik detay metninden turnuva tarihini (başlangıç ISO ve gösterim) çıkarır."""
+    """Etkinlik detay metninden gerçek turnuva tarihini çıkarır."""
     clean = " ".join(text.split())
     lower = clean.lower()
 
@@ -38,7 +45,7 @@ def parse_date_from_text(text):
     m = re.search(
         r"(\d{1,2})\s*(?:[-–/]\s*(\d{1,2}))?\s+"
         r"(ocak|şubat|subat|mart|nisan|mayıs|mayis|haziran|temmuz|ağustos|agustos|eylül|eylul|ekim|kasım|kasim|aralık|aralik)"
-        r"\s+(20\d{2})",
+        r"\s+(202[4-9])",
         lower
     )
     if m:
@@ -55,7 +62,7 @@ def parse_date_from_text(text):
             pass
 
     # 2) Örnek: 14.12.2026 veya 14/12/2026
-    m2 = re.search(r"(\d{1,2})[./](\d{1,2})[./](20\d{2})", clean)
+    m2 = re.search(r"(\d{1,2})[./](\d{1,2})[./](202[4-9])", clean)
     if m2:
         d1, month, year = int(m2.group(1)), int(m2.group(2)), int(m2.group(3))
         try:
@@ -64,7 +71,7 @@ def parse_date_from_text(text):
         except ValueError:
             pass
 
-    return None, "Tarih detayda"
+    return None, None
 
 
 def detect_type(text):
@@ -83,6 +90,7 @@ def detect_type(text):
 def scrape_site(site):
     city = site["city"]
     base_url = site["url"]
+    domain = base_url.split("//")[1].split("/")[0]
     results = []
     seen_urls = set()
 
@@ -94,37 +102,50 @@ def scrape_site(site):
         print(f"[{city}] Ana sayfa hatası: {e}")
         return results
 
-    links = soup.find_all("a", href=True)
-    candidate_links = []
+    # Menü, üst bilgi ve alt bilgi alanlarını temizle
+    for tag in soup.select("nav, header, footer, .navbar, .menu, .nav, #menu, #nav, .breadcrumb"):
+        tag.decompose()
 
-    for a in links:
+    candidate_links = []
+    for a in soup.find_all("a", href=True):
         title = " ".join(a.get_text().split())
         href = a["href"].strip()
-        if len(title) < 12 or href.startswith("#") or href.startswith("javascript"):
+        lower_title = title.lower()
+
+        if len(title) < 15 or href.startswith("#") or href.startswith("javascript"):
             continue
-        if any(k in title.lower() for k in KEYWORDS):
-            full_url = urljoin(base_url, href)
-            if base_url.split("//")[1].split("/")[0] in full_url and full_url not in seen_urls:
-                seen_urls.add(full_url)
-                candidate_links.append((title, full_url))
+        if any(bad in lower_title for bad in EXCLUDE_KEYWORDS):
+            continue
+        if not any(good in lower_title for good in INCLUDE_KEYWORDS):
+            continue
+
+        full_url = urljoin(base_url, href)
+        if domain in full_url and full_url != base_url and full_url not in seen_urls:
+            seen_urls.add(full_url)
+            candidate_links.append((title, full_url))
 
     today_iso = date.today().isoformat()
 
-    for title, url in candidate_links[:12]:
+    for title, url in candidate_links[:25]:
         try:
             r = requests.get(url, headers=HEADERS, timeout=15)
             r.encoding = r.apparent_encoding or "utf-8"
             detail_soup = BeautifulSoup(r.text, "html.parser")
-            content = detail_soup.get_text(" ", strip=True)
 
+            # Detay sayfasında da menüleri temizle
+            for tag in detail_soup.select("nav, header, footer, .navbar, .menu, .nav"):
+                tag.decompose()
+
+            content = detail_soup.get_text(" ", strip=True)
             start_iso, date_display = parse_date_from_text(content)
             if not start_iso:
                 start_iso, date_display = parse_date_from_text(title)
 
-            status = "yaklasan" if (start_iso and start_iso >= today_iso) else "tamamlanan"
+            # Gerçek bir tarih bulunamayan sayfaları (sabit menü/bilgi sayfaları) atla
             if not start_iso:
-                start_iso = today_iso
-                status = "yaklasan"
+                continue
+
+            status = "yaklasan" if start_iso >= today_iso else "tamamlanan"
 
             results.append({
                 "id": f"{city.lower()}-{abs(hash(url)) % 100000}",
