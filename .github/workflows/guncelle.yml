@@ -1,0 +1,35 @@
+name: TSF Turnuvalarini Guncelle
+
+on:
+  schedule:
+    # Her gun Turkiye saati ile 09:00'da (06:00 UTC) calisir
+    - cron: '0 6 * * *'
+  workflow_dispatch: # Istediginiz zaman manuel calistirabilmek icin
+
+permissions:
+  contents: write
+
+jobs:
+  update-tournaments:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Gerekli kutuphaneleri yukle
+        run: pip install requests beautifulsoup4
+
+      - name: TSF sitelerini tara
+        run: python scraper.py
+
+      - name: Guncel veriyi kaydet
+        run: |
+          git config --global user.name "TSF Bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git add turnuvalar.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Turnuvalar otomatik guncellendi" && git push)
