@@ -1,21 +1,21 @@
 {
-  "lastUpdated": "2026-12-24 10:04 UTC",
-  "count": 42,
+  "lastUpdated": "2026-12-24 10:33 UTC",
+  "count": 46,
   "tournaments": [
     {
-      "id": "edirne-27586",
-      "city": "Edirne",
-      "title": "Turnuva Haberleri",
+      "id": "i̇stanbul-57739",
+      "city": "İstanbul",
+      "title": "2027 Türkiye Küçükler ve Yıldızlar Satranç Şampiyonası Antalya'da Düzenlenecek..",
       "dateDisplay": "23-30 Ocak 2027",
       "startISO": "2027-01-23",
-      "venue": "Edirne TSF Duyurusu",
+      "venue": "İstanbul TSF Duyurusu",
       "type": "Yaş Grupları",
       "status": "yaklasan",
-      "url": "http://edirne.tsf.org.tr/turnuva-duyurular/turnuva-haberleri",
-      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+      "url": "http://istanbul.tsf.org.tr/satranc-haberleri/5388-2027-tuerkiye-kuecuekler-ve-yldzlar-satranc-sampiyonas-antalyada-duezenlenecek",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "edirne-64088",
+      "id": "edirne-40719",
       "city": "Edirne",
       "title": "2027 Türkiye Küçükler ve Yıldızlar Satranç Şampiyonası Antalya'da düzenlenecek",
       "dateDisplay": "23-30 Ocak 2027",
@@ -27,7 +27,19 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "i̇stanbul-18365",
+      "id": "i̇stanbul-45230",
+      "city": "İstanbul",
+      "title": "2026-2027 İstanbul Okul Sporları Bölge Turnuvaları Hakkında Duyuru..",
+      "dateDisplay": "18-21 Ocak 2027",
+      "startISO": "2027-01-18",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "yaklasan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/gencler-satranc/5321-2026-2027-istanbul-okul-sporlar-bolge-turnuvalar-baslyor",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "i̇stanbul-36567",
       "city": "İstanbul",
       "title": "36. Eyüboğlu Beyaz Fil Uluslararası Satranç Turnuvası 13-17 Ocak 2027`de..",
       "dateDisplay": "13-17 Ocak 2027",
@@ -39,19 +51,7 @@
       "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "i̇stanbul-69663",
-      "city": "İstanbul",
-      "title": "Yeni Yorum Okulları Anaokulları Satranç Şenliği 27 Aralık 2026 Pazar..",
-      "dateDisplay": "27 Aralık 2026",
-      "startISO": "2026-12-27",
-      "venue": "İstanbul TSF Duyurusu",
-      "type": "Yaş Grupları",
-      "status": "yaklasan",
-      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/minikler-satranc/5410-yeni-yorum-okullar-anaokullar-satranc-senligi-27-aralk-2026-pazar",
-      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "i̇stanbul-82817",
+      "id": "i̇stanbul-5197",
       "city": "İstanbul",
       "title": "Koray Varol Okulları 4. Satranç Turnuvası 27 Aralık 2026 Pazar..",
       "dateDisplay": "27 Aralık 2026",
@@ -63,7 +63,7 @@
       "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "i̇stanbul-37323",
+      "id": "i̇stanbul-8179",
       "city": "İstanbul",
       "title": "Kültür 2000 Koleji Fahamettin Akıngüç Satranç Turnuvası Başlıyor..",
       "dateDisplay": "26-27 Aralık 2026",
@@ -75,7 +75,7 @@
       "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "i̇stanbul-89269",
+      "id": "i̇stanbul-39226",
       "city": "İstanbul",
       "title": "Kültür Koleji Fahamettin Akıngüç Satranç Turnuvaları Başlıyor..",
       "dateDisplay": "26-27 Aralık 2026",
@@ -87,7 +87,7 @@
       "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "i̇stanbul-24678",
+      "id": "i̇stanbul-7008",
       "city": "İstanbul",
       "title": "Watergarden AVM 4. Satranç Turnuvası 26-27 Aralık 2026`da..",
       "dateDisplay": "26-27 Aralık 2026",
@@ -99,7 +99,31 @@
       "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "edirne-12982",
+      "id": "i̇stanbul-69653",
+      "city": "İstanbul",
+      "title": "Bayramlar Koleji Hızlı Satranç Turnuvası 26 Aralık 2026 Cumartesi..",
+      "dateDisplay": "26 Aralık 2026",
+      "startISO": "2026-12-26",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "yaklasan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/minikler-satranc/5403-bayramlar-koleji-hzl-satranc-turnuvas-26-aralk-2026-cumartesi",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "tekirdağ-85529",
+      "city": "Tekirdağ",
+      "title": "TÜRKİYE KUPASI TEKİRDAĞ İL BİRİNCİLİĞİ(2026-2027)",
+      "dateDisplay": "26-27 Aralık 2026",
+      "startISO": "2026-12-26",
+      "venue": "Tekirdağ TSF Duyurusu",
+      "type": "UKD",
+      "status": "yaklasan",
+      "url": "http://tekirdag.tsf.org.tr/satranc-haberleri/1253-tuerkiye-kupasi-tekirdag-il-birinciligi2026-2027",
+      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-50861",
       "city": "Edirne",
       "title": "Uzunköprü Ticaret ve Sanayi Odası Mehmet Akif Ersoy'u Anma Satranç Turnuvası 2026",
       "dateDisplay": "26-27 Aralık 2026",
@@ -111,211 +135,31 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "i̇stanbul-17422",
+      "id": "i̇stanbul-28867",
       "city": "İstanbul",
-      "title": "Turnuva Yönergesi",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
+      "title": "Büyükçekmece Belediyesi Kışa Merhaba Hızlı Satranç Turnuvası..",
+      "dateDisplay": "20 Aralık 2026",
+      "startISO": "2026-12-20",
       "venue": "İstanbul TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://istanbul.tsf.org.tr/images/turnuvalar/2027/watergarden/watergarden4.turnuva_yonerge.pdf",
-      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "i̇stanbul-67948",
-      "city": "İstanbul",
-      "title": "Turnuva Afişi",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "İstanbul TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://istanbul.tsf.org.tr/images/turnuvalar/2027/watergarden/watergarden4.turnuva_afis.jpeg",
-      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "i̇stanbul-87722",
-      "city": "İstanbul",
-      "title": "Turnuva Yönergesi",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "İstanbul TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://istanbul.tsf.org.tr/images/turnuvalar/2027/yeniyorum/yeniyorum2026_yonerge.pdf",
-      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "i̇stanbul-29216",
-      "city": "İstanbul",
-      "title": "Turnuva Yönergesi",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "İstanbul TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://istanbul.tsf.org.tr/images/turnuvalar/2027/korayvarol/korayvarol4_yonergesi.pdf",
-      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "tekirdağ-40668",
-      "city": "Tekirdağ",
-      "title": "Atatürk Kupası",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Tekirdağ TSF Duyurusu",
-      "type": "UKD",
-      "status": "yaklasan",
-      "url": "http://tekirdag.tsf.org.tr/kupalar/ataturk-kupasi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "tekirdağ-39106",
-      "city": "Tekirdağ",
-      "title": "Egemenlik Kupası",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Tekirdağ TSF Duyurusu",
-      "type": "UKD",
-      "status": "yaklasan",
-      "url": "http://tekirdag.tsf.org.tr/kupalar/egemenlik-kupasi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "tekirdağ-98744",
-      "city": "Tekirdağ",
-      "title": "Demokrasi Kupası",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Tekirdağ TSF Duyurusu",
-      "type": "UKD",
-      "status": "yaklasan",
-      "url": "http://tekirdag.tsf.org.tr/kupalar/demokrasi-kupasi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "tekirdağ-34126",
-      "city": "Tekirdağ",
-      "title": "Kurtuluş Kupası",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Tekirdağ TSF Duyurusu",
-      "type": "UKD",
-      "status": "yaklasan",
-      "url": "http://tekirdag.tsf.org.tr/kupalar/kurtulus-kupasi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "tekirdağ-99626",
-      "city": "Tekirdağ",
-      "title": "Sporcu UKD Sorgulama",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Tekirdağ TSF Duyurusu",
-      "type": "UKD",
-      "status": "yaklasan",
-      "url": "http://tekirdag.tsf.org.tr/sporcular/sporcu-ukd-sorgulama",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "tekirdağ-65880",
-      "city": "Tekirdağ",
-      "title": "Turnuva İtiraz Bildirimi",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Tekirdağ TSF Duyurusu",
-      "type": "UKD",
-      "status": "yaklasan",
-      "url": "http://tekirdag.tsf.org.tr/sporcular/turnuva-itiraz-bildirim-sistemi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "edirne-36305",
-      "city": "Edirne",
-      "title": "Satranç Dersleri",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Edirne TSF Duyurusu",
       "type": "Yaş Grupları",
-      "status": "yaklasan",
-      "url": "http://edirne.tsf.org.tr/egitimler/satranc-dersleri",
-      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/satranc-haberleri/5394-bueyuekcekmece-belediyesi-ksa-merhaba-hzl-satranc-turnuvas-2026",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "edirne-98211",
-      "city": "Edirne",
-      "title": "Turnuvalara Sponsor Olmak İster misiniz?",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Edirne TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://edirne.tsf.org.tr/satranc-haberleri/286-turnuvalara-sponsor-olmak-ister-misiniz",
-      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+      "id": "i̇stanbul-27795",
+      "city": "İstanbul",
+      "title": "İstanbul Küçükler İl Birinciliği Final Heyecanı Başladı..",
+      "dateDisplay": "19 Aralık 2026",
+      "startISO": "2026-12-19",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/acik-satranc-turnuvasi/5407-istanbul-kucukler-il-birinciligi-final-heyecan-basladi",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "kırklareli-97321",
-      "city": "Kırklareli",
-      "title": "Turnuva Kayıt",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Kırklareli TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://kirklareli.tsf.org.tr/turnuvalar/turnuva-kayit-form",
-      "summary": "Kırklareli TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "kırklareli-40580",
-      "city": "Kırklareli",
-      "title": "Turnuva Kayıt İPTAL",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Kırklareli TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://kirklareli.tsf.org.tr/turnuvalar/turnuva-kayit-form/turnuva-kayt-iptal",
-      "summary": "Kırklareli TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "kırklareli-81250",
-      "city": "Kırklareli",
-      "title": "Satranç Haberleri",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Kırklareli TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://kirklareli.tsf.org.tr/satranc-haberleri",
-      "summary": "Kırklareli TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "kırklareli-38847",
-      "city": "Kırklareli",
-      "title": "Turnuva Haberleri",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Kırklareli TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://kirklareli.tsf.org.tr/",
-      "summary": "Kırklareli TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "kırklareli-8317",
-      "city": "Kırklareli",
-      "title": "Turnuva Kayıt",
-      "dateDisplay": "Tarih detayda",
-      "startISO": "2026-12-24",
-      "venue": "Kırklareli TSF Duyurusu",
-      "type": "İl Turnuvası",
-      "status": "yaklasan",
-      "url": "http://kirklareli.tsf.org.tr/turnuva-kayit-form",
-      "summary": "Kırklareli TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "edirne-46749",
+      "id": "edirne-62181",
       "city": "Edirne",
       "title": "Atatürk'ün Edirne'ye Gelişinin 96.Yılı Satranç Turnuvası",
       "dateDisplay": "19-20 Aralık 2026",
@@ -327,7 +171,43 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "edirne-83348",
+      "id": "tekirdağ-96126",
+      "city": "Tekirdağ",
+      "title": "ÇERKEZKÖY 2. GELENEKSEL MİLLİ EĞİTİM MÜDÜRLÜĞÜ SATRANÇ TURNUVASI",
+      "dateDisplay": "15-16 Aralık 2026",
+      "startISO": "2026-12-15",
+      "venue": "Tekirdağ TSF Duyurusu",
+      "type": "UKD",
+      "status": "tamamlanan",
+      "url": "http://tekirdag.tsf.org.tr/satranc-haberleri/1249-cerkezkoey-2-geleneksel-milli-egitim-mueduerluegue-satranc-turnuvasi",
+      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "i̇stanbul-8842",
+      "city": "İstanbul",
+      "title": "Taş Okul Satranç Turnuvası 13 Aralık 2026 Pazar..",
+      "dateDisplay": "13 Aralık 2026",
+      "startISO": "2026-12-13",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/kucukler-satranc/5375-tas-okul-satranc-turnuvas-13-aralk-2026-pazar",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "i̇stanbul-88416",
+      "city": "İstanbul",
+      "title": "2026 İstanbul Yıldızlar Satranç İl Birinciliği 12-13 Aralık 2026`da..",
+      "dateDisplay": "12-13 Aralık 2026",
+      "startISO": "2026-12-12",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/gencler-satranc/5384-2026-istanbul-yldzlar-satranc-il-birinciligi",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-24845",
       "city": "Edirne",
       "title": "Küçükler (7-10) Yaş Satranç Edirne Birinciliği Turnuvası 2026",
       "dateDisplay": "12-13 Aralık 2026",
@@ -339,43 +219,31 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "tekirdağ-92975",
-      "city": "Tekirdağ",
-      "title": "Gençlik Kupası",
+      "id": "i̇stanbul-86021",
+      "city": "İstanbul",
+      "title": "Beyoğlu Belediyesi Satranç Turnuvası 5-6 Aralık 2026`da..",
       "dateDisplay": "5-6 Aralık 2026",
       "startISO": "2026-12-05",
-      "venue": "Tekirdağ TSF Duyurusu",
+      "venue": "İstanbul TSF Duyurusu",
       "type": "UKD",
       "status": "tamamlanan",
-      "url": "http://tekirdag.tsf.org.tr/kupalar/genclik-kupasi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/acik-satranc-turnuvasi/5383-beyoglu-belediyesi-satranc-turnuvas-5-6-aralk-2026da",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "tekirdağ-60443",
-      "city": "Tekirdağ",
-      "title": "Zafer Kupası",
+      "id": "i̇stanbul-47973",
+      "city": "İstanbul",
+      "title": "Kabataş Erkek Lisesi 9. Liselerarası Takım Satranç Turnuvası 5-6 Aralık`ta..",
       "dateDisplay": "5-6 Aralık 2026",
       "startISO": "2026-12-05",
-      "venue": "Tekirdağ TSF Duyurusu",
+      "venue": "İstanbul TSF Duyurusu",
       "type": "UKD",
       "status": "tamamlanan",
-      "url": "http://tekirdag.tsf.org.tr/kupalar/zafer-kupasi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/gencler-satranc/5354-kabatas-erkek-lisesi-liselerarasi-takim-satranc-turnuvasi-2026",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "tekirdağ-11412",
-      "city": "Tekirdağ",
-      "title": "Cumhuriyet Kupası",
-      "dateDisplay": "5-6 Aralık 2026",
-      "startISO": "2026-12-05",
-      "venue": "Tekirdağ TSF Duyurusu",
-      "type": "UKD",
-      "status": "tamamlanan",
-      "url": "http://tekirdag.tsf.org.tr/kupalar/cumhuriyet-kupasi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "edirne-95764",
+      "id": "edirne-8287",
       "city": "Edirne",
       "title": "Keşan Yekta Baydar'ı Anma Hızlı Satranç Turnuvası 2026",
       "dateDisplay": "29 Kasım 2026",
@@ -387,7 +255,55 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "edirne-98438",
+      "id": "i̇stanbul-68577",
+      "city": "İstanbul",
+      "title": "İstanbul 24 Kasım Öğretmenler Günü Satranç Turnuvaları Başlıyor..",
+      "dateDisplay": "28-29 Kasım 2026",
+      "startISO": "2026-11-28",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "UKD",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/acik-satranc-turnuvasi/5359-istanbul-ogretmenlergunu-satranc-turnuvalari-2026",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "i̇stanbul-8859",
+      "city": "İstanbul",
+      "title": "Hilltown Satranç Kulübü Hamle Sırası Sende 7. Satranç Turnuvası..",
+      "dateDisplay": "28-29 Kasım 2026",
+      "startISO": "2026-11-28",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "UKD",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/kucukler-satranc/5364-hilltown-satranc-kulubu-hamle-sirasi-sende-7-satranc-turnuvasi-2",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "i̇stanbul-32119",
+      "city": "İstanbul",
+      "title": "Diş Hekimleri Haftası Satranç Turnuvası 28-29 Kasım 2026`da..",
+      "dateDisplay": "28-29 Kasım 2026",
+      "startISO": "2026-11-28",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "İl Turnuvası",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/kurumsal-turnuva/5366-dis-hekimleri-haftasi-satranc-turnuvas-28-29-kasim-2026da",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "tekirdağ-99555",
+      "city": "Tekirdağ",
+      "title": "SARAY BELEDİYESİ ÖDÜLLÜ SATRANÇ TURNUVASI",
+      "dateDisplay": "28-29 Kasım 2026",
+      "startISO": "2026-11-28",
+      "venue": "Tekirdağ TSF Duyurusu",
+      "type": "UKD",
+      "status": "tamamlanan",
+      "url": "http://tekirdag.tsf.org.tr/satranc-haberleri/1248-saray-belediyesi-oeduellue-satranc-turnuvasi",
+      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-46713",
       "city": "Edirne",
       "title": "Türkiye Kupası Satranç Edirne İl Birinciliği",
       "dateDisplay": "28-29 Kasım 2026",
@@ -399,7 +315,31 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "edirne-53101",
+      "id": "i̇stanbul-80906",
+      "city": "İstanbul",
+      "title": "Selectist Chess Cup 2. Satranç Turnuvası 21-22 Kasım 2026`da..",
+      "dateDisplay": "21-22 Kasım 2026",
+      "startISO": "2026-11-21",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "ELO / UKD",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/acik-satranc-turnuvasi/5338-selectist-chess-cup-2-satranc-turnuvasi-21-22-kasim-2026",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "tekirdağ-95533",
+      "city": "Tekirdağ",
+      "title": "ÖĞRETMENLER GÜNÜ SATRANÇ TURNUVASI",
+      "dateDisplay": "21-22 Kasım 2026",
+      "startISO": "2026-11-21",
+      "venue": "Tekirdağ TSF Duyurusu",
+      "type": "UKD",
+      "status": "tamamlanan",
+      "url": "http://tekirdag.tsf.org.tr/satranc-haberleri/1247-oegretmenler-guenue-satranc-turnuvasi",
+      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-32951",
       "city": "Edirne",
       "title": "Edirne'nin Kurtuluşu Satranç Turnuvası 2026",
       "dateDisplay": "21-22 Kasım 2026",
@@ -411,7 +351,31 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "edirne-52954",
+      "id": "i̇stanbul-73024",
+      "city": "İstanbul",
+      "title": "Görülmeyen Gazete 2. Uluslararası Görme Engelliler Satranç Turnuvası Başladı..",
+      "dateDisplay": "16 Kasım 2026",
+      "startISO": "2026-11-16",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "İl Turnuvası",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/kapali-satranc/5363-goeruelmeyen-gazete-2-uluslararas-goerme-engelliler-satranc-turnuvas-baslad",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "i̇stanbul-59867",
+      "city": "İstanbul",
+      "title": "2026-2027 İstanbul Küçükler İl Birinciliği Finali Başlıyor..",
+      "dateDisplay": "14-15 Kasım 2026",
+      "startISO": "2026-11-14",
+      "venue": "İstanbul TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://istanbul.tsf.org.tr/turnuva-haberleri/kucukler-satranc/5355-2026-2027-istanbul-kucukler-il-birinciligi-basliyor-2026",
+      "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-71505",
       "city": "Edirne",
       "title": "18 Kasım Uzunköprü'nün Kurtuluşu Satranç Turnuvası 2026",
       "dateDisplay": "14-15 Kasım 2026",
@@ -423,7 +387,7 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "i̇stanbul-61739",
+      "id": "i̇stanbul-10891",
       "city": "İstanbul",
       "title": "ByChess.com UKD-ELO Satranç Turnuvaları Serisi Devam Ediyor..",
       "dateDisplay": "7-8 Kasım 2026",
@@ -435,7 +399,43 @@
       "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "i̇stanbul-43937",
+      "id": "tekirdağ-67182",
+      "city": "Tekirdağ",
+      "title": "TEKİRDAĞ 10 KASIM ATATÜRK'Ü ANMA GÜNÜ VE ATATÜRK HAFTASI SATRANÇ TURNUVASI",
+      "dateDisplay": "7-8 Kasım 2026",
+      "startISO": "2026-11-07",
+      "venue": "Tekirdağ TSF Duyurusu",
+      "type": "UKD",
+      "status": "tamamlanan",
+      "url": "http://tekirdag.tsf.org.tr/satranc-haberleri/1245-tekirdag-10-kasim-atatuerkue-anma-guenue-ve-atatuerk-haftasi-satranc-turnuvasi",
+      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-96464",
+      "city": "Edirne",
+      "title": "Edirne 10 Kasım Atatürk'ü Anma Satranç Turnuvası 2026",
+      "dateDisplay": "7-8 Kasım 2026",
+      "startISO": "2026-11-07",
+      "venue": "Edirne TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://edirne.tsf.org.tr/satranc-haberleri/617-edirne-10-kasm-atatuerkue-anma-satranc-turnuvas-2026",
+      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-1179",
+      "city": "Edirne",
+      "title": "Yıldızlar 13-18 Yaş Satranç Edirne İl Birinciliği 2026",
+      "dateDisplay": "1 Kasım 2026",
+      "startISO": "2026-11-01",
+      "venue": "Edirne TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://edirne.tsf.org.tr/satranc-haberleri/616-yldzlar-13-18-yas-satranc-edirne-il-birinciligi-2026",
+      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "i̇stanbul-11079",
       "city": "İstanbul",
       "title": "2026-2027 İstanbul İlçe Okul Sporları Satranç Turnuvaları Düzenleniyor..",
       "dateDisplay": "26-27 Ekim 2026",
@@ -447,19 +447,79 @@
       "summary": "İstanbul TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "kırklareli-54794",
-      "city": "Kırklareli",
-      "title": "Biten Turnuvalar",
-      "dateDisplay": "11-12 Temmuz 2026",
-      "startISO": "2026-07-11",
-      "venue": "Kırklareli TSF Duyurusu",
-      "type": "İl Turnuvası",
+      "id": "tekirdağ-56678",
+      "city": "Tekirdağ",
+      "title": "29 EKİM CUMHURİYET BAYRAMI ÇORLU SATRANÇ TURNUVASI",
+      "dateDisplay": "24-25 Ekim 2026",
+      "startISO": "2026-10-24",
+      "venue": "Tekirdağ TSF Duyurusu",
+      "type": "UKD",
       "status": "tamamlanan",
-      "url": "http://kirklareli.tsf.org.tr/turnuva-haberleri/turnuva-haberleri",
-      "summary": "Kırklareli TSF İl Temsilciliği resmi turnuva duyurusu."
+      "url": "http://tekirdag.tsf.org.tr/satranc-haberleri/1243-29-ekim-cumhuriyet-bayrami-corlu-satranc-turnuvasi",
+      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "edirne-73208",
+      "id": "edirne-45785",
+      "city": "Edirne",
+      "title": "Edirne 29 Ekim Cumhuriyet Bayramı Satranç Turnuvası 2026",
+      "dateDisplay": "24-25 Ekim 2026",
+      "startISO": "2026-10-24",
+      "venue": "Edirne TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://edirne.tsf.org.tr/satranc-haberleri/615-edirne-29-ekim-cumhuriyet-bayram-satranc-turnuvas-2026",
+      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "tekirdağ-25061",
+      "city": "Tekirdağ",
+      "title": "MURATLI 29 EKİM CUMHURİYET BAYRAMI HIZLI SATRANÇ TURNUVASI",
+      "dateDisplay": "23 Ekim 2026",
+      "startISO": "2026-10-23",
+      "venue": "Tekirdağ TSF Duyurusu",
+      "type": "UKD",
+      "status": "tamamlanan",
+      "url": "http://tekirdag.tsf.org.tr/satranc-haberleri/1244-muratli-29-ekim-cumhuriyet-bayrami-hizli-satranc-turnuvasi",
+      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-71318",
+      "city": "Edirne",
+      "title": "Uzunköprü 29 Ekim Cumhuriyet Bayramı Satranç Turnuvası 2026",
+      "dateDisplay": "17-18 Ekim 2026",
+      "startISO": "2026-10-17",
+      "venue": "Edirne TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://edirne.tsf.org.tr/satranc-haberleri/614-uzunkoeprue-29-ekim-cumhuriyet-bayram-satranc-turnuvas-2026",
+      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-36272",
+      "city": "Edirne",
+      "title": "Edirne Ekim Ayı Satranç Turnuvası 2026",
+      "dateDisplay": "3-4 Ekim 2026",
+      "startISO": "2026-10-03",
+      "venue": "Edirne TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://edirne.tsf.org.tr/satranc-haberleri/612-edirne-ekim-ay-satranc-turnuvas-2026",
+      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-61536",
+      "city": "Edirne",
+      "title": "Edirne İlköğretim Haftası Okula Merhaba Satranç Turnuvası 2026",
+      "dateDisplay": "12-13 Eylül 2026",
+      "startISO": "2026-09-12",
+      "venue": "Edirne TSF Duyurusu",
+      "type": "Yaş Grupları",
+      "status": "tamamlanan",
+      "url": "http://edirne.tsf.org.tr/satranc-haberleri/608-edirne-ilkoegretim-haftas-okula-merhaba-satranc-turnuvas-2026",
+      "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
+    },
+    {
+      "id": "edirne-73733",
       "city": "Edirne",
       "title": "Küçükler (11-12) Yaş Satranç Edirne Birinciliği Turnuvası 2026",
       "dateDisplay": "5-6 Aralık 2025",
@@ -471,7 +531,7 @@
       "summary": "Edirne TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "tekirdağ-82402",
+      "id": "tekirdağ-30364",
       "city": "Tekirdağ",
       "title": "Küçükler ve Yıldızlar Ligi",
       "dateDisplay": "22-23 Mart 2025",
@@ -483,27 +543,15 @@
       "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
     },
     {
-      "id": "tekirdağ-78064",
+      "id": "tekirdağ-74259",
       "city": "Tekirdağ",
-      "title": "Kulüpler Ligi",
-      "dateDisplay": "23-24 Nisan 2022",
-      "startISO": "2022-04-23",
+      "title": "Okul Sporları İl Birinciliği",
+      "dateDisplay": "25-26 Şubat 2025",
+      "startISO": "2025-02-25",
       "venue": "Tekirdağ TSF Duyurusu",
       "type": "UKD",
       "status": "tamamlanan",
-      "url": "http://tekirdag.tsf.org.tr/turnuvalar/kulupler-ligi",
-      "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
-    },
-    {
-      "id": "tekirdağ-75316",
-      "city": "Tekirdağ",
-      "title": "Özel Turnuvalar",
-      "dateDisplay": "16-17 Nisan 2022",
-      "startISO": "2022-04-16",
-      "venue": "Tekirdağ TSF Duyurusu",
-      "type": "UKD",
-      "status": "tamamlanan",
-      "url": "http://tekirdag.tsf.org.tr/turnuvalar/ozel-turnuvalar",
+      "url": "http://tekirdag.tsf.org.tr/turnuvalar/okul-sporlari-il-birinciligi",
       "summary": "Tekirdağ TSF İl Temsilciliği resmi turnuva duyurusu."
     }
   ]
