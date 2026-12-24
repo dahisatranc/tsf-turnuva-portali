@@ -1,0 +1,168 @@
+import json
+import re
+from datetime import datetime, date
+from urllib.parse import urljoin
+import requests
+from bs4 import BeautifulSoup
+
+SITES = [
+    {"city": "İstanbul", "url": "http://istanbul.tsf.org.tr/"},
+    {"city": "Tekirdağ", "url": "http://tekirdag.tsf.org.tr/"},
+    {"city": "Edirne", "url": "http://edirne.tsf.org.tr/"},
+    {"city": "Kırklareli", "url": "http://kirklareli.tsf.org.tr/"},
+]
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+}
+
+MONTHS_TR = {
+    "ocak": 1, "şubat": 2, "subat": 2, "mart": 3, "nisan": 4,
+    "mayıs": 5, "mayis": 5, "haziran": 6, "temmuz": 7,
+    "ağustos": 8, "agustos": 8, "eylül": 9, "eylul": 9,
+    "ekim": 10, "kasım": 11, "kasim": 11, "aralık": 12, "aralik": 12
+}
+
+KEYWORDS = [
+    "turnuva", "şampiyona", "sampiyona", "kupası", "kupasi",
+    "ukd", "elo", "satranç", "satranc", "lig", "açık", "acik", "etap"
+]
+
+
+def parse_date_from_text(text):
+    """Etkinlik detay metninden turnuva tarihini (başlangıç ISO ve gösterim) çıkarır."""
+    clean = " ".join(text.split())
+    lower = clean.lower()
+
+    # 1) Örnek: 14-15 Aralık 2026 veya 14 Aralık 2026
+    m = re.search(
+        r"(\d{1,2})\s*(?:[-–/]\s*(\d{1,2}))?\s+"
+        r"(ocak|şubat|subat|mart|nisan|mayıs|mayis|haziran|temmuz|ağustos|agustos|eylül|eylul|ekim|kasım|kasim|aralık|aralik)"
+        r"\s+(20\d{2})",
+        lower
+    )
+    if m:
+        d1 = int(m.group(1))
+        d2 = int(m.group(2)) if m.group(2) else None
+        month_name = m.group(3)
+        month = MONTHS_TR[month_name]
+        year = int(m.group(4))
+        try:
+            iso = date(year, month, d1).isoformat()
+            display = f"{d1}-{d2} {month_name.capitalize()} {year}" if d2 else f"{d1} {month_name.capitalize()} {year}"
+            return iso, display
+        except ValueError:
+            pass
+
+    # 2) Örnek: 14.12.2026 veya 14/12/2026
+    m2 = re.search(r"(\d{1,2})[./](\d{1,2})[./](20\d{2})", clean)
+    if m2:
+        d1, month, year = int(m2.group(1)), int(m2.group(2)), int(m2.group(3))
+        try:
+            iso = date(year, month, d1).isoformat()
+            return iso, f"{d1:02d}.{month:02d}.{year}"
+        except ValueError:
+            pass
+
+    return None, "Tarih detayda"
+
+
+def detect_type(text):
+    t = text.lower()
+    if "elo" in t and "ukd" in t:
+        return "ELO / UKD"
+    if "elo" in t:
+        return "ELO"
+    if "ukd" in t:
+        return "UKD"
+    if "okul" in t or "küçükler" in t or "yıldızlar" in t or "yaş" in t:
+        return "Yaş Grupları"
+    return "İl Turnuvası"
+
+
+def scrape_site(site):
+    city = site["city"]
+    base_url = site["url"]
+    results = []
+    seen_urls = set()
+
+    try:
+        resp = requests.get(base_url, headers=HEADERS, timeout=20)
+        resp.encoding = resp.apparent_encoding or "utf-8"
+        soup = BeautifulSoup(resp.text, "html.parser")
+    except Exception as e:
+        print(f"[{city}] Ana sayfa hatası: {e}")
+        return results
+
+    links = soup.find_all("a", href=True)
+    candidate_links = []
+
+    for a in links:
+        title = " ".join(a.get_text().split())
+        href = a["href"].strip()
+        if len(title) < 12 or href.startswith("#") or href.startswith("javascript"):
+            continue
+        if any(k in title.lower() for k in KEYWORDS):
+            full_url = urljoin(base_url, href)
+            if base_url.split("//")[1].split("/")[0] in full_url and full_url not in seen_urls:
+                seen_urls.add(full_url)
+                candidate_links.append((title, full_url))
+
+    today_iso = date.today().isoformat()
+
+    for title, url in candidate_links[:12]:
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=15)
+            r.encoding = r.apparent_encoding or "utf-8"
+            detail_soup = BeautifulSoup(r.text, "html.parser")
+            content = detail_soup.get_text(" ", strip=True)
+
+            start_iso, date_display = parse_date_from_text(content)
+            if not start_iso:
+                start_iso, date_display = parse_date_from_text(title)
+
+            status = "yaklasan" if (start_iso and start_iso >= today_iso) else "tamamlanan"
+            if not start_iso:
+                start_iso = today_iso
+                status = "yaklasan"
+
+            results.append({
+                "id": f"{city.lower()}-{abs(hash(url)) % 100000}",
+                "city": city,
+                "title": title,
+                "dateDisplay": date_display,
+                "startISO": start_iso,
+                "venue": f"{city} TSF Duyurusu",
+                "type": detect_type(title + " " + content[:1000]),
+                "status": status,
+                "url": url,
+                "summary": f"{city} TSF İl Temsilciliği resmi turnuva duyurusu."
+            })
+        except Exception as e:
+            print(f"[{city}] Detay hatası ({url}): {e}")
+
+    return results
+
+
+def main():
+    all_tournaments = []
+    for site in SITES:
+        print(f"Taranıyor: {site['city']}...")
+        all_tournaments.extend(scrape_site(site))
+
+    all_tournaments.sort(key=lambda x: x["startISO"], reverse=True)
+
+    output = {
+        "lastUpdated": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "count": len(all_tournaments),
+        "tournaments": all_tournaments
+    }
+
+    with open("turnuvalar.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+    print(f"Toplam {len(all_tournaments)} turnuva turnuvalar.json dosyasına yazıldı.")
+
+
+if __name__ == "__main__":
+    main()
