@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marmara & Trakya TSF Satranç Turnuva Portalı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .sort-btn:hover { background-color: rgba(15, 23, 42, 0.05); }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Üst Başlık -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
+            <span>♟️</span> TSF İl Temsilcilikleri Otomatik Portalı
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Marmara & Trakya Satranç Turnuvaları
+          </h1>
+          <p class="text-slate-300 text-sm mt-1">
+            İstanbul, Tekirdağ, Edirne ve Kırklareli resmi TSF turnuva duyuruları
+          </p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm">
+          <div class="text-slate-400 text-xs">Son Otomatik Güncelleme</div>
+          <div id="lastUpdated" class="font-semibold text-emerald-400 mt-0.5">Yükleniyor...</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+
+    <!-- İl Filtreleri -->
+    <div id="cityFilters" class="flex flex-wrap gap-2 mb-5"></div>
+
+    <!-- Arama, Filtre ve Görünüm Çubuğu -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-4">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Turnuva adı, ilçe veya tür ara..."
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+          />
+        </div>
+
+        <div class="md:col-span-2">
+          <select id="statusFilter" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="all">Tüm Durumlar</option>
+            <option value="yaklasan">Yaklaşan</option>
+            <option value="tamamlanan">Tamamlanan</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <select id="typeFilter" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="all">Tüm Türler</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <select id="sortSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="startISO:desc">Tarih (En Yeni)</option>
+            <option value="startISO:asc">Tarih (En Eski)</option>
+            <option value="city:asc">İl (A-Z)</option>
+            <option value="title:asc">Turnuva Adı (A-Z)</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2 flex justify-end">
+          <div class="inline-flex rounded-xl border border-slate-300 p-1 bg-slate-100 w-full sm:w-auto">
+            <button id="btnCards" type="button" aria-pressed="true" class="flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white transition">
+              Kart
+            </button>
+            <button id="btnTable" type="button" aria-pressed="false" class="flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+              Tablo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div id="resultCount">Turnuvalar yükleniyor...</div>
+        <div id="activeSortInfo" class="font-medium text-slate-700"></div>
+      </div>
+    </div>
+
+    <!-- Yükleniyor / Hata Mesajı -->
+    <div id="statusMessage" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500"></div>
+
+    <!-- Kart Görünümü -->
+    <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Tablo Görünümü -->
+    <div id="tableContainer" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-slate-700">
+                <button type="button" data-sort="city" class="sort-btn inline-flex items-center gap-1 px-2 py-1 rounded-md">
+                  İl <span class="sort-icon text-xs text-slate-400">↕</span>
+                </button>
+              </th>
+              <th class="px-4 py-3 text-left font-semibold text-slate-700">
+                <button type="button" data-sort="title" class="sort-btn inline-flex items-center gap-1 px-2 py-1 rounded-md">
+                  Turnuva Adı <span class="sort-icon text-xs text-slate-400">↕</span>
+                </button>
+              </th>
+              <th class="px-4 py-3 text-left font-semibold text-slate-700">
+                <button type="button" data-sort="startISO" class="sort-btn inline-flex items-center gap-1 px-2 py-1 rounded-md">
+                  Tarih <span class="sort-icon text-xs text-slate-400">↕</span>
+                </button>
+              </th>
+              <th class="px-4 py-3 text-left font-semibold text-slate-700">
+                <button type="button" data-sort="type" class="sort-btn inline-flex items-center gap-1 px-2 py-1 rounded-md">
+                  Tür <span class="sort-icon text-xs text-slate-400">↕</span>
+                </button>
+              </th>
+              <th class="px-4 py-3 text-left font-semibold text-slate-700">
+                <button type="button" data-sort="status" class="sort-btn inline-flex items-center gap-1 px-2 py-1 rounded-md">
+                  Durum <span class="sort-icon text-xs text-slate-400">↕</span>
+                </button>
+              </th>
+              <th class="px-4 py-3 text-right font-semibold text-slate-700">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Detay Modalı -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <span id="modalCity" class="text-xs font-semibold uppercase tracking-wider text-amber-400"></span>
+        <button id="closeModal" type="button" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <h2 id="modalTitle" class="text-xl font-bold text-slate-900"></h2>
+        <div class="grid grid-cols-2 gap-3 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <div class="text-xs text-slate-500">Tarih</div>
+            <div id="modalDate" class="font-semibold text-slate-900 mt-0.5"></div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">Tür</div>
+            <div id="modalType" class="font-semibold text-slate-900 mt-0.5"></div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">Durum</div>
+            <div id="modalStatus" class="font-semibold mt-0.5"></div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500">Kaynak</div>
+            <div id="modalVenue" class="font-semibold text-slate-900 mt-0.5"></div>
+          </div>
+        </div>
+        <p id="modalSummary" class="text-sm text-slate-600"></p>
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="closeModalBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100">
+            Kapat
+          </button>
+          <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800">
+            Resmi TSF Duyurusuna Git ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alt Bilgi -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>Veriler GitHub Actions ile TSF İl Temsilciliklerinden otomatik olarak çekilmektedir.</div>
+      <div class="flex gap-3">
+        <a href="http://istanbul.tsf.org.tr/" target="_blank" class="hover:text-slate-900 underline">İstanbul</a>
+        <a href="http://tekirdag.tsf.org.tr/" target="_blank" class="hover:text-slate-900 underline">Tekirdağ</a>
+        <a href="http://edirne.tsf.org.tr/" target="_blank" class="hover:text-slate-900 underline">Edirne</a>
+        <a href="http://kirklareli.tsf.org.tr/" target="_blank" class="hover:text-slate-900 underline">Kırklareli</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CITIES = ["Tümü", "İstanbul", "Tekirdağ", "Edirne", "Kırklareli"];
+    const CITY_COLORS = {
+      "İstanbul": "bg-indigo-100 text-indigo-800",
+      "Tekirdağ": "bg-amber-100 text-amber-800",
+      "Edirne": "bg-rose-100 text-rose-800",
+      "Kırklareli": "bg-emerald-100 text-emerald-800"
+    };
+
+    let allTournaments = [];
+    let state = {
+      city: "Tümü",
+      search: "",
+      status: "all",
+      type: "all",
+      sortField: "startISO",
+      sortDir: "desc",
+      view: "cards"
+    };
+
+    const el = {
+      lastUpdated: document.getElementById("lastUpdated"),
+      cityFilters: document.getElementById("cityFilters"),
+      searchInput: document.getElementById("searchInput"),
+      statusFilter: document.getElementById("statusFilter"),
+      typeFilter: document.getElementById("typeFilter"),
+      sortSelect: document.getElementById("sortSelect"),
+      btnCards: document.getElementById("btnCards"),
+      btnTable: document.getElementById("btnTable"),
+      resultCount: document.getElementById("resultCount"),
+      activeSortInfo: document.getElementById("activeSortInfo"),
+      statusMessage: document.getElementById("statusMessage"),
+      cardsContainer: document.getElementById("cardsContainer"),
+      tableContainer: document.getElementById("tableContainer"),
+      tableBody: document.getElementById("tableBody"),
+      detailModal: document.getElementById("detailModal")
+    };
+
+    async function loadData() {
+      try {
+        const res = await fetch(`./turnuvalar.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("turnuvalar.json yüklenemedi");
+        const data = await res.json();
+        allTournaments = Array.isArray(data.tournaments) ? data.tournaments : [];
+        el.lastUpdated.textContent = data.lastUpdated || "Bilinmiyor";
+        populateTypeFilter();
+        renderCityFilters();
+        render();
+      } catch (err) {
+        el.lastUpdated.textContent = "Veri alınamadı";
+        el.statusMessage.classList.remove("hidden");
+        el.statusMessage.innerHTML = `<p class="font-semibold text-rose-600">Turnuva verileri yüklenemedi.</p><p class="text-xs mt-1">${err.message}</p>`;
+      }
+    }
+
+    function populateTypeFilter() {
+      const types = [...new Set(allTournaments.map(t => t.type).filter(Boolean))].sort((a, b) => a.localeCompare(b, "tr"));
+      el.typeFilter.innerHTML = `<option value="all">Tüm Türler</option>` + types.map(t => `<option value="${t}">${t}</option>`).join("");
+    }
+
+    function renderCityFilters() {
+      el.cityFilters.innerHTML = CITIES.map(city => {
+        const count = city === "Tümü" ? allTournaments.length : allTournaments.filter(t => t.city === city).length;
+        const active = state.city === city;
+        return `
+          <button type="button" data-city="${city}"
+            class="px-4 py-2 rounded-xl text-sm font-semibold transition border ${
+              active
+                ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                : "bg-white text-slate-700 border-slate-200 hover:border-slate-400"
+            }">
+            ${city} <span class="ml-1 text-xs opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join("");
+
+      el.cityFilters.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.city = btn.dataset.city;
+          renderCityFilters();
+          render();
+        });
+      });
+    }
+
+    function getFilteredAndSorted() {
+      const q = state.search.trim().toLocaleLowerCase("tr");
+      let list = allTournaments.filter(t => {
+        if (state.city !== "Tümü" && t.city !== state.city) return false;
+        if (state.status !== "all" && t.status !== state.status) return false;
+        if (state.type !== "all" && t.type !== state.type) return false;
+        if (q) {
+          const hay = `${t.title} ${t.city} ${t.type} ${t.dateDisplay} ${t.venue}`.toLocaleLowerCase("tr");
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        const valA = (a[state.sortField] || "").toString();
+        const valB = (b[state.sortField] || "").toString();
+        const cmp = state.sortField === "startISO"
+          ? valA.localeCompare(valB)
+          : valA.localeCompare(valB, "tr");
+        return state.sortDir === "asc" ? cmp : -cmp;
+      });
+
+      return list;
+    }
+
+    function statusBadge(status) {
+      return status === "yaklasan"
+        ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Yaklaşan</span>`
+        : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Tamamlanan</span>`;
+    }
+
+    function updateSortUI() {
+      const labels = { city: "İl", title: "Turnuva Adı", startISO: "Tarih", type: "Tür", status: "Durum" };
+      el.activeSortInfo.textContent = `Sıralama: ${labels[state.sortField] || state.sortField} (${state.sortDir === "asc" ? "Artan ↑" : "Azalan ↓"})`;
+
+      document.querySelectorAll(".sort-btn").forEach(btn => {
+        const icon = btn.querySelector(".sort-icon");
+        if (btn.dataset.sort === state.sortField) {
+          icon.textContent = state.sortDir === "asc" ? "↑" : "↓";
+          icon.classList.remove("text-slate-400");
+          icon.classList.add("text-slate-900", "font-bold");
+        } else {
+          icon.textContent = "↕";
+          icon.classList.add("text-slate-400");
+          icon.classList.remove("text-slate-900", "font-bold");
+        }
+      });
+    }
+
+    function setView(view) {
+      state.view = view;
+      const isCards = view === "cards";
+      el.btnCards.setAttribute("aria-pressed", String(isCards));
+      el.btnTable.setAttribute("aria-pressed", String(!isCards));
+      el.btnCards.className = `flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-lg transition ${isCards ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`;
+      el.btnTable.className = `flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-lg transition ${!isCards ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`;
+      render();
+    }
+
+    function openModal(t) {
+      document.getElementById("modalCity").textContent = t.city;
+      document.getElementById("modalTitle").textContent = t.title;
+      document.getElementById("modalDate").textContent = t.dateDisplay;
+      document.getElementById("modalType").textContent = t.type;
+      document.getElementById("modalStatus").innerHTML = statusBadge(t.status);
+      document.getElementById("modalVenue").textContent = t.venue;
+      document.getElementById("modalSummary").textContent = t.summary;
+      document.getElementById("modalLink").href = t.url;
+      el.detailModal.classList.remove("hidden");
+    }
+
+    function render() {
+      const list = getFilteredAndSorted();
+      el.resultCount.textContent = `Toplam ${list.length} turnuva gösteriliyor`;
+      updateSortUI();
+
+      if (list.length === 0) {
+        el.statusMessage.classList.remove("hidden");
+        el.statusMessage.textContent = "Seçilen filtrelere uygun turnuva bulunamadı.";
+        el.cardsContainer.classList.add("hidden");
+        el.tableContainer.classList.add("hidden");
+        return;
+      }
+
+      el.statusMessage.classList.add("hidden");
+
+      if (state.view === "cards") {
+        el.cardsContainer.classList.remove("hidden");
+        el.tableContainer.classList.add("hidden");
+        el.cardsContainer.innerHTML = list.map((t, idx) => `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${CITY_COLORS[t.city] || "bg-slate-100 text-slate-800"}">${t.city}</span>
+                ${statusBadge(t.status)}
+              </div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug line-clamp-2 mb-3">${t.title}</h3>
+              <div class="space-y-1.5 text-xs text-slate-600">
+                <div>📅 <span class="font-medium text-slate-800">${t.dateDisplay}</span></div>
+                <div>🏷️ <span>${t.type}</span></div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button type="button" data-idx="${idx}" class="detail-btn text-xs font-semibold text-slate-700 hover:text-slate-900">
+                Detaylar
+              </button>
+              <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                Resmi Sayfa ↗
+              </a>
+            </div>
+          </article>
+        `).join("");
+
+        el.cardsContainer.querySelectorAll(".detail-btn").forEach(btn => {
+          btn.addEventListener("click", () => openModal(list[Number(btn.dataset.idx)]));
+        });
+      } else {
+        el.cardsContainer.classList.add("hidden");
+        el.tableContainer.classList.remove("hidden");
+        el.tableBody.innerHTML = list.map((t, idx) => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-4 py-3 whitespace-nowrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${CITY_COLORS[t.city] || "bg-slate-100 text-slate-800"}">${t.city}</span>
+            </td>
+            <td class="px-4 py-3 font-medium text-slate-900 max-w-md">${t.title}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-slate-700">${t.dateDisplay}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-slate-600">${t.type}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${statusBadge(t.status)}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-right space-x-2">
+              <button type="button" data-idx="${idx}" class="detail-btn text-xs font-semibold text-slate-700 hover:text-slate-900">Detay</button>
+              <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">TSF ↗</a>
+            </td>
+          </tr>
+        `).join("");
+
+        el.tableBody.querySelectorAll(".detail-btn").forEach(btn => {
+          btn.addEventListener("click", () => openModal(list[Number(btn.dataset.idx)]));
+        });
+      }
+    }
+
+    // Olay Dinleyicileri
+    el.searchInput.addEventListener("input", e => { state.search = e.target.value; render(); });
+    el.statusFilter.addEventListener("change", e => { state.status = e.target.value; render(); });
+    el.typeFilter.addEventListener("change", e => { state.type = e.target.value; render(); });
+    el.sortSelect.addEventListener("change", e => {
+      const [field, dir] = e.target.value.split(":");
+      state.sortField = field;
+      state.sortDir = dir;
+      render();
+    });
+    el.btnCards.addEventListener("click", () => setView("cards"));
+    el.btnTable.addEventListener("click", () => setView("table"));
+
+    document.querySelectorAll(".sort-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const field = btn.dataset.sort;
+        if (state.sortField === field) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortField = field;
+          state.sortDir = field === "startISO" ? "desc" : "asc";
+        }
+        render();
+      });
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => el.detailModal.classList.add("hidden"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => el.detailModal.classList.add("hidden"));
+    el.detailModal.addEventListener("click", e => {
+      if (e.target === el.detailModal) el.detailModal.classList.add("hidden");
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
