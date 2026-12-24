@@ -1,7 +1,8 @@
 import json
+import os
 import re
 from datetime import datetime, date
-from urllib.parse import urljoin
+from urllib.parse import urljoin, quote
 import requests
 from bs4 import BeautifulSoup
 
@@ -23,14 +24,12 @@ MONTHS_TR = {
     "ekim": 10, "kasım": 11, "kasim": 11, "aralık": 12, "aralik": 12
 }
 
-# Sadece doğrudan turnuva belirten kelimeler ("satranç" çıkarıldı)
 INCLUDE_KEYWORDS = [
     "turnuva", "şampiyona", "sampiyona", "kupası", "kupasi",
     "ukd", "elo", "lig", "açık", "acik", "etap",
     "birinciliği", "birinciligi", "seçme", "secme"
 ]
 
-# Turnuva dışı duyuru, menü ve haber kelimeleri
 EXCLUDE_KEYWORDS = [
     "sorgulama", "itiraz", "bildirimi", "bildirim", "yönerge", "yonerge",
     "talimat", "iletişim", "iletisim", "hakkımızda", "hakkimizda",
@@ -43,8 +42,33 @@ EXCLUDE_KEYWORDS = [
 ]
 
 
+def send_whatsapp(message):
+    phone = os.environ.get("WHATSAPP_PHONE", "").strip()
+    apikey = os.environ.get("WHATSAPP_APIKEY", "").strip()
+    if not phone or not apikey:
+        print("WhatsApp Secrets tanımlı değil, mesaj gönderilmedi.")
+        return
+
+    url = f"https://api.callmebot.com/whatsapp.php?phone={quote(phone)}&text={quote(message)}&apikey={quote(apikey)}"
+    try:
+        r = requests.get(url, timeout=20)
+        print(f"WhatsApp bildirim durumu: {r.status_code}")
+    except Exception as e:
+        print(f"WhatsApp gönderim hatası: {e}")
+
+
+def load_existing_urls():
+    if not os.path.exists("turnuvalar.json"):
+        return set()
+    try:
+        with open("turnuvalar.json", "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return {t.get("url") for t in data.get("tournaments", []) if t.get("url")}
+    except Exception:
+        return set()
+
+
 def parse_date_from_text(text):
-    """Etkinlik detay metninden gerçek turnuva tarihini çıkarır."""
     clean = " ".join(text.split())
     lower = clean.lower()
 
@@ -107,7 +131,6 @@ def scrape_site(site):
         print(f"[{city}] Ana sayfa hatası: {e}")
         return results
 
-    # Menü, üst/alt bilgi ve yan modülleri temizle
     for tag in soup.select("nav, header, footer, aside, .navbar, .menu, .nav, #menu, #nav, .breadcrumb, .sidebar"):
         tag.decompose()
 
@@ -125,7 +148,6 @@ def scrape_site(site):
             continue
 
         full_url = urljoin(base_url, href)
-        # Yalnızca makale/duyuru linklerini al (genellikle sayısal ID içerir)
         if domain in full_url and full_url != base_url and full_url not in seen_urls:
             if re.search(r"/\d+[-/]", full_url) or "id=" in full_url or "turnuva" in full_url.lower():
                 seen_urls.add(full_url)
@@ -171,12 +193,20 @@ def scrape_site(site):
 
 
 def main():
+    old_urls = load_existing_urls()
     all_tournaments = []
+
     for site in SITES:
         print(f"Taranıyor: {site['city']}...")
         all_tournaments.extend(scrape_site(site))
 
     all_tournaments.sort(key=lambda x: x["startISO"], reverse=True)
+
+    # Yeni eklenen yaklaşan turnuvaları bul
+    new_tournaments = [
+        t for t in all_tournaments
+        if t["url"] not in old_urls and t["status"] == "yaklasan"
+    ]
 
     output = {
         "lastUpdated": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
@@ -187,7 +217,15 @@ def main():
     with open("turnuvalar.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"Toplam {len(all_tournaments)} turnuva turnuvalar.json dosyasına yazıldı.")
+    print(f"Toplam {len(all_tournaments)} turnuva kaydedildi. Yeni eklenen: {len(new_tournaments)}")
+
+    if new_tournaments:
+        lines = ["♟️ Yeni TSF Turnuvası Eklendi!\n"]
+        for t in new_tournaments[:5]:
+            lines.append(f"• {t['city']} | {t['title']}\n  📅 {t['dateDisplay']}\n  🔗 {t['url']}")
+        if len(new_tournaments) > 5:
+            lines.append(f"\n(+{len(new_tournaments) - 5} turnuva daha portalda)")
+        send_whatsapp("\n".join(lines))
 
 
 if __name__ == "__main__":
