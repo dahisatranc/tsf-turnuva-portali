@@ -43,7 +43,7 @@
   <!-- Ana İçerik -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
 
-    <!-- İl Filtreleri -->
+    <!-- İl Filtreleri (Sadece Yaklaşan Adetleri) -->
     <div id="cityFilters" class="flex flex-wrap gap-2 mb-5"></div>
 
     <!-- Arama, Filtre ve Görünüm Çubuğu -->
@@ -241,7 +241,15 @@
         const res = await fetch(`./turnuvalar.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("turnuvalar.json yüklenemedi");
         const data = await res.json();
-        allTournaments = Array.isArray(data.tournaments) ? data.tournaments : [];
+
+        // Güncel tarihten 2 ay önceki sınırı hesapla
+        const cutoff = new Date();
+        cutoff.setMonth(cutoff.getMonth() - 2);
+        const cutoffISO = cutoff.toISOString().slice(0, 10);
+
+        const rawList = Array.isArray(data.tournaments) ? data.tournaments : [];
+        allTournaments = rawList.filter(t => !t.startISO || t.startISO >= cutoffISO);
+
         el.lastUpdated.textContent = data.lastUpdated || "Bilinmiyor";
         populateTypeFilter();
         renderCityFilters();
@@ -260,7 +268,9 @@
 
     function renderCityFilters() {
       el.cityFilters.innerHTML = CITIES.map(city => {
-        const count = city === "Tümü" ? allTournaments.length : allTournaments.filter(t => t.city === city).length;
+        const count = city === "Tümü"
+          ? allTournaments.filter(t => t.status === "yaklasan").length
+          : allTournaments.filter(t => t.city === city && t.status === "yaklasan").length;
         const active = state.city === city;
         return `
           <button type="button" data-city="${city}"
