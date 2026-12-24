@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marmara & Trakya TSF Satranç Turnuva Portalı</title>
+  <title>Yaklaşan Satranç Turnuvaları</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .sort-btn:hover { background-color: rgba(15, 23, 42, 0.05); }
@@ -22,19 +22,28 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
-            <span>♟️</span> TSF İl Temsilcilikleri Otomatik Portalı
-          </div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
-            Marmara & Trakya Satranç Turnuvaları
+            Satranç Turnuvaları
           </h1>
           <p class="text-slate-300 text-sm mt-1">
             İstanbul, Tekirdağ, Edirne ve Kırklareli resmi TSF turnuva duyuruları
           </p>
         </div>
-        <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm">
-          <div class="text-slate-400 text-xs">Son Otomatik Güncelleme</div>
-          <div id="lastUpdated" class="font-semibold text-emerald-400 mt-0.5">Yükleniyor...</div>
+
+        <div class="flex items-center gap-3">
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-2.5 text-sm">
+            <div class="text-slate-400 text-xs">Son Otomatik Güncelleme</div>
+            <div id="lastUpdated" class="font-semibold text-emerald-400 mt-0.5">Yükleniyor...</div>
+          </div>
+          <a
+            href="https://github.com/maliustaoglu/tsf-turnuva-portali/actions/workflows/guncelle.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="GitHub Actions üzerinden anlık tarama başlat"
+            class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-3 rounded-xl shadow-sm transition whitespace-nowrap"
+          >
+            <span>🔄</span> Güncelle
+          </a>
         </div>
       </div>
     </div>
@@ -242,7 +251,6 @@
         if (!res.ok) throw new Error("turnuvalar.json yüklenemedi");
         const data = await res.json();
 
-        // Güncel tarihten 2 ay önceki sınırı hesapla
         const cutoff = new Date();
         cutoff.setMonth(cutoff.getMonth() - 2);
         const cutoffISO = cutoff.toISOString().slice(0, 10);
@@ -434,7 +442,6 @@
       }
     }
 
-    // Olay Dinleyicileri
     el.searchInput.addEventListener("input", e => { state.search = e.target.value; render(); });
     el.statusFilter.addEventListener("change", e => { state.status = e.target.value; render(); });
     el.typeFilter.addEventListener("change", e => { state.type = e.target.value; render(); });
