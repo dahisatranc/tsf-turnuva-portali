@@ -2,9 +2,8 @@ name: TSF Turnuvalarini Guncelle
 
 on:
   schedule:
-    # Her gun Turkiye saati ile 09:00'da (06:00 UTC) calisir
     - cron: '0 6 * * *'
-  workflow_dispatch: # Istediginiz zaman manuel calistirabilmek icin
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,7 +23,10 @@ jobs:
       - name: Gerekli kutuphaneleri yukle
         run: pip install requests beautifulsoup4
 
-      - name: TSF sitelerini tara
+      - name: TSF sitelerini tara ve yeni turnuva varsa WhatsApp mesaji at
+        env:
+          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
+          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
         run: python scraper.py
 
       - name: Guncel veriyi kaydet
