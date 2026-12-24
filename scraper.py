@@ -23,16 +23,23 @@ MONTHS_TR = {
     "ekim": 10, "kasım": 11, "kasim": 11, "aralık": 12, "aralik": 12
 }
 
+# Sadece doğrudan turnuva belirten kelimeler ("satranç" çıkarıldı)
 INCLUDE_KEYWORDS = [
     "turnuva", "şampiyona", "sampiyona", "kupası", "kupasi",
-    "ukd", "elo", "satranç", "satranc", "lig", "açık", "acik", "etap", "birinciliği", "birinciligi"
+    "ukd", "elo", "lig", "açık", "acik", "etap",
+    "birinciliği", "birinciligi", "seçme", "secme"
 ]
 
+# Turnuva dışı duyuru, menü ve haber kelimeleri
 EXCLUDE_KEYWORDS = [
     "sorgulama", "itiraz", "bildirimi", "bildirim", "yönerge", "yonerge",
     "talimat", "iletişim", "iletisim", "hakkımızda", "hakkimizda",
     "arşiv", "arsiv", "hakem", "antrenör", "antrenor", "kurul",
-    "temsilci", "lisans", "vize", "form", "takvim", "mevzuat", "linkler"
+    "temsilci", "lisans", "vize", "form", "takvim", "mevzuat", "linkler",
+    "kurs", "seminer", "toplantı", "toplanti", "vefat", "başsağlığı",
+    "tebrik", "kutlama", "eğitim", "egitim", "sınav", "sinav", "terfi",
+    "atama", "kulüp", "kulup", "tescil", "galeri", "fotoğraf", "video",
+    "başvuru formu", "belge", "ücret", "ucret", "hesap no", "iban"
 ]
 
 
@@ -41,7 +48,6 @@ def parse_date_from_text(text):
     clean = " ".join(text.split())
     lower = clean.lower()
 
-    # 1) Örnek: 14-15 Aralık 2026 veya 14 Aralık 2026
     m = re.search(
         r"(\d{1,2})\s*(?:[-–/]\s*(\d{1,2}))?\s+"
         r"(ocak|şubat|subat|mart|nisan|mayıs|mayis|haziran|temmuz|ağustos|agustos|eylül|eylul|ekim|kasım|kasim|aralık|aralik)"
@@ -61,7 +67,6 @@ def parse_date_from_text(text):
         except ValueError:
             pass
 
-    # 2) Örnek: 14.12.2026 veya 14/12/2026
     m2 = re.search(r"(\d{1,2})[./](\d{1,2})[./](202[4-9])", clean)
     if m2:
         d1, month, year = int(m2.group(1)), int(m2.group(2)), int(m2.group(3))
@@ -102,8 +107,8 @@ def scrape_site(site):
         print(f"[{city}] Ana sayfa hatası: {e}")
         return results
 
-    # Menü, üst bilgi ve alt bilgi alanlarını temizle
-    for tag in soup.select("nav, header, footer, .navbar, .menu, .nav, #menu, #nav, .breadcrumb"):
+    # Menü, üst/alt bilgi ve yan modülleri temizle
+    for tag in soup.select("nav, header, footer, aside, .navbar, .menu, .nav, #menu, #nav, .breadcrumb, .sidebar"):
         tag.decompose()
 
     candidate_links = []
@@ -112,7 +117,7 @@ def scrape_site(site):
         href = a["href"].strip()
         lower_title = title.lower()
 
-        if len(title) < 15 or href.startswith("#") or href.startswith("javascript"):
+        if len(title) < 18 or href.startswith("#") or href.startswith("javascript"):
             continue
         if any(bad in lower_title for bad in EXCLUDE_KEYWORDS):
             continue
@@ -120,9 +125,11 @@ def scrape_site(site):
             continue
 
         full_url = urljoin(base_url, href)
+        # Yalnızca makale/duyuru linklerini al (genellikle sayısal ID içerir)
         if domain in full_url and full_url != base_url and full_url not in seen_urls:
-            seen_urls.add(full_url)
-            candidate_links.append((title, full_url))
+            if re.search(r"/\d+[-/]", full_url) or "id=" in full_url or "turnuva" in full_url.lower():
+                seen_urls.add(full_url)
+                candidate_links.append((title, full_url))
 
     today_iso = date.today().isoformat()
 
@@ -132,8 +139,7 @@ def scrape_site(site):
             r.encoding = r.apparent_encoding or "utf-8"
             detail_soup = BeautifulSoup(r.text, "html.parser")
 
-            # Detay sayfasında da menüleri temizle
-            for tag in detail_soup.select("nav, header, footer, .navbar, .menu, .nav"):
+            for tag in detail_soup.select("nav, header, footer, aside, .navbar, .menu, .nav"):
                 tag.decompose()
 
             content = detail_soup.get_text(" ", strip=True)
@@ -141,7 +147,6 @@ def scrape_site(site):
             if not start_iso:
                 start_iso, date_display = parse_date_from_text(title)
 
-            # Gerçek bir tarih bulunamayan sayfaları (sabit menü/bilgi sayfaları) atla
             if not start_iso:
                 continue
 
