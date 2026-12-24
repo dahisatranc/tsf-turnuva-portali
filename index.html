@@ -297,7 +297,7 @@
         if (state.status !== "all" && t.status !== state.status) return false;
         if (state.type !== "all" && t.type !== state.type) return false;
         if (q) {
-          const hay = `${t.title} ${t.city}${t.type} ${t.dateDisplay}${t.venue}`.toLocaleLowerCase("tr");
+          const hay = `${t.title} ${t.city} ${t.type} ${t.dateDisplay} ${t.venue}`.toLocaleLowerCase("tr");
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -318,4 +318,151 @@
     function statusBadge(status) {
       return status === "yaklasan"
         ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Yaklaşan</span>`
-        : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Tam
+        : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Tamamlanan</span>`;
+    }
+
+    function updateSortUI() {
+      const labels = { city: "İl", title: "Turnuva Adı", startISO: "Tarih", type: "Tür", status: "Durum" };
+      el.activeSortInfo.textContent = `Sıralama: ${labels[state.sortField] || state.sortField} (${state.sortDir === "asc" ? "Artan ↑" : "Azalan ↓"})`;
+
+      document.querySelectorAll(".sort-btn").forEach(btn => {
+        const icon = btn.querySelector(".sort-icon");
+        if (btn.dataset.sort === state.sortField) {
+          icon.textContent = state.sortDir === "asc" ? "↑" : "↓";
+          icon.classList.remove("text-slate-400");
+          icon.classList.add("text-slate-900", "font-bold");
+        } else {
+          icon.textContent = "↕";
+          icon.classList.add("text-slate-400");
+          icon.classList.remove("text-slate-900", "font-bold");
+        }
+      });
+    }
+
+    function setView(view) {
+      state.view = view;
+      const isCards = view === "cards";
+      el.btnCards.setAttribute("aria-pressed", String(isCards));
+      el.btnTable.setAttribute("aria-pressed", String(!isCards));
+      el.btnCards.className = `flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-lg transition ${isCards ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`;
+      el.btnTable.className = `flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-lg transition ${!isCards ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`;
+      render();
+    }
+
+    function openModal(t) {
+      document.getElementById("modalCity").textContent = t.city;
+      document.getElementById("modalTitle").textContent = t.title;
+      document.getElementById("modalDate").textContent = t.dateDisplay;
+      document.getElementById("modalType").textContent = t.type;
+      document.getElementById("modalStatus").innerHTML = statusBadge(t.status);
+      document.getElementById("modalVenue").textContent = t.venue;
+      document.getElementById("modalSummary").textContent = t.summary;
+      document.getElementById("modalLink").href = t.url;
+      el.detailModal.classList.remove("hidden");
+    }
+
+    function render() {
+      const list = getFilteredAndSorted();
+      el.resultCount.textContent = `Toplam ${list.length} turnuva gösteriliyor`;
+      updateSortUI();
+
+      if (list.length === 0) {
+        el.statusMessage.classList.remove("hidden");
+        el.statusMessage.textContent = "Seçilen filtrelere uygun turnuva bulunamadı.";
+        el.cardsContainer.classList.add("hidden");
+        el.tableContainer.classList.add("hidden");
+        return;
+      }
+
+      el.statusMessage.classList.add("hidden");
+
+      if (state.view === "cards") {
+        el.cardsContainer.classList.remove("hidden");
+        el.tableContainer.classList.add("hidden");
+        el.cardsContainer.innerHTML = list.map((t, idx) => `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${CITY_COLORS[t.city] || "bg-slate-100 text-slate-800"}">${t.city}</span>
+                ${statusBadge(t.status)}
+              </div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug line-clamp-2 mb-3">${t.title}</h3>
+              <div class="space-y-1.5 text-xs text-slate-600">
+                <div>📅 <span class="font-medium text-slate-800">${t.dateDisplay}</span></div>
+                <div>🏷️ <span>${t.type}</span></div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button type="button" data-idx="${idx}" class="detail-btn text-xs font-semibold text-slate-700 hover:text-slate-900">
+                Detaylar
+              </button>
+              <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                Resmi Sayfa ↗
+              </a>
+            </div>
+          </article>
+        `).join("");
+
+        el.cardsContainer.querySelectorAll(".detail-btn").forEach(btn => {
+          btn.addEventListener("click", () => openModal(list[Number(btn.dataset.idx)]));
+        });
+      } else {
+        el.cardsContainer.classList.add("hidden");
+        el.tableContainer.classList.remove("hidden");
+        el.tableBody.innerHTML = list.map((t, idx) => `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-4 py-3 whitespace-nowrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${CITY_COLORS[t.city] || "bg-slate-100 text-slate-800"}">${t.city}</span>
+            </td>
+            <td class="px-4 py-3 font-medium text-slate-900 max-w-md">${t.title}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-slate-700">${t.dateDisplay}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-slate-600">${t.type}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${statusBadge(t.status)}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-right space-x-2">
+              <button type="button" data-idx="${idx}" class="detail-btn text-xs font-semibold text-slate-700 hover:text-slate-900">Detay</button>
+              <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">TSF ↗</a>
+            </td>
+          </tr>
+        `).join("");
+
+        el.tableBody.querySelectorAll(".detail-btn").forEach(btn => {
+          btn.addEventListener("click", () => openModal(list[Number(btn.dataset.idx)]));
+        });
+      }
+    }
+
+    el.searchInput.addEventListener("input", e => { state.search = e.target.value; render(); });
+    el.statusFilter.addEventListener("change", e => { state.status = e.target.value; render(); });
+    el.typeFilter.addEventListener("change", e => { state.type = e.target.value; render(); });
+    el.sortSelect.addEventListener("change", e => {
+      const [field, dir] = e.target.value.split(":");
+      state.sortField = field;
+      state.sortDir = dir;
+      render();
+    });
+    el.btnCards.addEventListener("click", () => setView("cards"));
+    el.btnTable.addEventListener("click", () => setView("table"));
+
+    document.querySelectorAll(".sort-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const field = btn.dataset.sort;
+        if (state.sortField === field) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortField = field;
+          state.sortDir = field === "startISO" ? "desc" : "asc";
+        }
+        render();
+      });
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => el.detailModal.classList.add("hidden"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => el.detailModal.classList.add("hidden"));
+    el.detailModal.addEventListener("click", e => {
+      if (e.target === el.detailModal) el.detailModal.classList.add("hidden");
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
